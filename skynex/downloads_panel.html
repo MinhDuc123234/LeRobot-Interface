@@ -1,0 +1,37 @@
+<style>
+.downloads-anchor{position:fixed;top:10px;right:24px;z-index:55}
+.downloads-toggle{display:flex;align-items:center;gap:8px;border:1px solid #2d3449;border-radius:8px;background:#171f33;color:#dae2fd;padding:7px 10px;cursor:pointer;font:500 11px "JetBrains Mono",monospace}
+.downloads-toggle:hover{background:#222a3d}
+.downloads-badge{display:none;border-radius:99px;background:#ffc174;color:#472a00;padding:1px 6px}
+.downloads-panel{position:absolute;top:42px;right:0;width:min(390px,calc(100vw - 32px));max-height:min(70vh,540px);display:flex;flex-direction:column;border:1px solid #2d3449;border-radius:12px;background:#131b2e;box-shadow:0 18px 60px #0009;overflow:hidden}
+.downloads-panel[hidden]{display:none}
+.downloads-header{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid #2d3449}
+.downloads-heading{font-size:15px;font-weight:600;color:#dae2fd}
+.downloads-subtitle{font-size:11px;color:#a08e7a;margin-top:4px}
+.downloads-close{background:none;border:0;color:#d8c3ad;cursor:pointer}
+.downloads-list{overflow:auto;max-height:420px}
+.downloads-empty{padding:24px;text-align:center;color:#a08e7a;font-size:12px}
+.download-item{padding:14px 16px;border-bottom:1px solid #222a3d}
+.download-item:last-child{border-bottom:0}
+.download-item-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.download-action{border:0;background:transparent;color:#7bd0ff;font-size:11px;cursor:pointer;flex-shrink:0;padding:2px 4px}
+.download-action:hover{color:#ffc174}.download-action:disabled{color:#a08e7a;cursor:default}
+.download-name{color:#dae2fd;font-size:13px;font-weight:500;overflow-wrap:anywhere}
+.download-details{display:flex;justify-content:space-between;gap:8px;color:#d8c3ad;font-size:11px;margin-top:6px}
+.download-details .failed{color:#ffb4ab}
+.download-details .done{color:#6ee7b7}
+.download-progress{height:6px;background:#2d3449;border-radius:99px;margin-top:10px;overflow:hidden}
+.download-progress-fill{height:100%;background:#ffc174;border-radius:99px;transition:width .25s}
+.download-progress.indeterminate .download-progress-fill{width:35%;animation:downloads-wait 1.1s ease-in-out infinite alternate}
+@keyframes downloads-wait{from{transform:translateX(0)}to{transform:translateX(185%)}}
+.download-message{font-size:11px;color:#a08e7a;margin-top:6px;overflow-wrap:anywhere}
+</style>
+<div class="downloads-anchor" id="downloads-anchor">
+ <button class="downloads-toggle" id="downloads-toggle" type="button" aria-expanded="false" aria-controls="downloads-panel">
+  <span class="material-symbols-outlined text-[16px]">download</span><span>Tải xuống</span><span class="downloads-badge" id="downloads-badge"></span>
+ </button>
+ <section class="downloads-panel" id="downloads-panel" aria-label="Danh sách tải xuống" hidden>
+  <div class="downloads-header"><div><div class="downloads-heading">Tải xuống</div><div class="downloads-subtitle">Model Hugging Face</div></div><button class="downloads-close" id="downloads-close" type="button" aria-label="Đóng danh sách tải xuống"><span class="material-symbols-outlined text-[18px]">close</span></button></div>
+  <div class="downloads-list" id="downloads-list" aria-live="polite"><div class="downloads-empty">Chưa có lượt tải xuống</div></div>
+ </section>
+</div>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-error":"#690005","secondary":"#7bd0ff","outline-variant":"#534434","secondary-fixed":"#c4e7ff","on-primary-fixed-variant":"#653e00","on-secondary":"#00354a","inverse-on-surface":"#283044","primary-fixed":"#ffddb8","on-tertiary-container":"#004966","on-primary-fixed":"#2a1700","tertiary-fixed-dim":"#7fd0ff","surface-container-highest":"#2d3449","inverse-surface":"#dae2fd","tertiary-fixed":"#c5e7ff","on-error-container":"#ffdad6","surface-container-low":"#131b2e","secondary-fixed-dim":"#7bd0ff","on-primary-container":"#613b00","on-secondary-fixed-variant":"#004c69","on-surface-variant":"#d8c3ad","on-tertiary":"#00344a","tertiary":"#8fd5ff","primary-fixed-dim":"#ffb95f","surface-dim":"#0b1326","surface-variant":"#2d3449","outline":"#a08e7a","on-tertiary-fixed":"#001e2d","primary":"#ffc174","error-container":"#93000a","primary-container":"#f59e0b","on-background":"#dae2fd","surface-container":"#171f33","on-surface":"#dae2fd","secondary-container":"#00a6e0","surface-bright":"#31394d","surface-container-lowest":"#060e20","error":"#ffb4ab","surface-tint":"#ffb95f","on-secondary-container":"#00374d","surface-container-high":"#222a3d","on-tertiary-fixed-variant":"#004c6a","surface":"#0b1326","on-primary":"#472a00","inverse-primary":"#855300","on-secondary-fixed":"#001e2c","background":"#0b1326","tertiary-container":"#1abdff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter-desktop":"1.5rem","space-md":"0.75rem","space-sm":"0.5rem","margin-desktop":"2rem","space-xs":"0.25rem","space-2xl":"2.5rem","space-xl":"1.5rem","space-lg":"1rem","margin":"1rem","gutter":"1rem"},"fontFamily":{"label-md":["JetBrains Mono"],"body-md":["Geist"],"headline-xl-mobile":["Geist"],"headline-lg":["Geist"],"body-lg":["Geist"],"body-sm":["Geist"],"headline-xl":["Geist"],"label-lg":["JetBrains Mono"],"label-sm":["JetBrains Mono"],"headline-sm":["Geist"]},"fontSize":{"label-md":["11px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"500"}],"body-md":["13px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-xl-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-lg":["15px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"headline-xl":["36px",{"lineHeight":"44px","letterSpacing":"-0.03em","fontWeight":"600"}],"label-lg":["13px",{"lineHeight":"18px","letterSpacing":"-0.01em","fontWeight":"500"}],"label-sm":["10px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface-container-lowest text-on-surface font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-dim z-50 flex flex-col justify-between p-space-md border-r border-surface-container-high"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm px-space-xs py-space-xs"><div class="w-6 h-6 rounded-lg bg-surface-container-high flex items-center justify-center border border-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span></div><div class="flex items-center gap-space-xs"><span class="font-headline-sm text-body-lg text-on-surface font-semibold tracking-tight">SkyNex</span><span class="text-[10px] font-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-mono">v0.7</span></div></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container text-on-surface font-medium border border-surface-container-highest"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container/60 transition-colors border border-transparent font-body-md text-body-md" data-path="main" href="#">Main</a><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-lg transition-colors bg-surface-container text-on-surface font-medium border border-surface-container-highest" data-path="check-device" href="#">Check device</a></nav></div><div class="flex flex-col gap-space-xs px-space-sm py-space-sm rounded-lg bg-surface-container-lowest border border-surface-container-high"><div class="flex items-center justify-between text-on-surface-variant"><div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Ready</span></div><span class="font-label-sm text-label-sm text-on-surface font-mono">RTX 4090</span></div><div class="h-px bg-surface-container-high/60 my-0.5"></div><div class="flex items-center justify-between text-on-surface-variant font-label-sm text-[10px] font-mono leading-none"><span>LeRobot 0.7.0</span><span class="text-outline-variant">·</span><span>Python 3.12</span></div></div></aside><div class="pl-64 min-h-screen flex flex-col bg-surface-container-lowest"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-dim/75 backdrop-blur-md z-40 px-space-xl flex items-center justify-between border-b border-surface-container-high"><div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm"><span class="text-on-surface-variant">Workspace</span><span class="text-outline-variant">/</span><span class="text-on-surface font-medium">Node 01</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-low border border-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-mono"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>1.4ms</span></div><button class="w-7 h-7 rounded-full bg-surface-container-high hover:bg-surface-container-highest border border-surface-variant flex items-center justify-center transition-colors" type="button"><span class="material-symbols-outlined text-on-surface text-[16px]">person</span></button></div></header><main class="w-full pt-14 p-space-xl flex-1 bg-surface-container-lowest"><div class="flex flex-col w-full gap-space-xl">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Hardware Configuration</span>
+<span>/</span>
+<span>SkyNex v0.7</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Kiểm tra thiết bị</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Cấu hình và kiểm tra kết nối Leader-Follower cùng hệ thống Camera cho chuẩn bị thu thập dữ liệu và huấn luyện mô hình.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="h-8 px-space-md rounded bg-surface-container-high hover:bg-surface-container-highest active:bg-surface-bright text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors" id="btn-rescan" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary transition-transform duration-500" id="scan-icon">refresh</span>
+<span>Quét lại thiết bị</span>
+</button>
+</div>
+</div>
+<!-- Teleoperation Bi-Manual Robot Arms Section -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">01</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-medium">Tay gắp Robot (Bi-Manual Teleoperation)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline">SO-100 / Koch v1.1 Compatible</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Leader (Master Arm) -->
+<div class="rounded-xl bg-surface-container-low p-space-lg flex flex-col justify-between gap-space-lg transition-colors hover:bg-surface-container">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">sports_esports</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-lg font-medium text-on-surface leading-tight">Leader Arm</h3>
+<span class="font-label-sm text-label-sm text-outline">Cánh tay điều khiển (Master)</span>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant" id="dot-leader"></span>
+<span id="text-leader">Chưa kết nối</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-outline">Cổng truyền thông (Port)</label>
+<div class="relative">
+<select class="w-full h-8 pl-space-sm pr-7 rounded bg-surface-container-highest text-on-surface font-label-md text-label-md appearance-none focus:outline-none focus:bg-surface-bright cursor-pointer">
+<option value="/dev/ttyACM0">/dev/ttyACM0 (Leader)</option>
+<option value="/dev/ttyUSB0">/dev/ttyUSB0</option>
+<option value="/dev/ttyACM1">/dev/ttyACM1</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-[14px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-outline">Tốc độ Baud (Baudrate)</label>
+<div class="relative">
+<select class="w-full h-8 pl-space-sm pr-7 rounded bg-surface-container-highest text-on-surface font-label-md text-label-md appearance-none focus:outline-none focus:bg-surface-bright cursor-pointer">
+<option value="1000000">1,000,000 bps (Standard)</option>
+<option value="500000">500,000 bps</option>
+<option value="115200">115,200 bps</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-[14px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline">
+<span>DYNAMIXEL XL430</span>
+<span>·</span>
+<span>6-DOF</span>
+</div>
+<button class="h-8 px-space-lg rounded bg-primary hover:bg-primary-container active:bg-inverse-primary text-on-primary font-label-md text-label-md transition-colors" onclick="toggleConnect(this, 'leader')" type="button">
+            Kết nối
+          </button>
+</div>
+</div>
+<!-- Follower (Slave Arm) -->
+<div class="rounded-xl bg-surface-container-low p-space-lg flex flex-col justify-between gap-space-lg transition-colors hover:bg-surface-container">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">precision_manufacturing</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-body-lg font-medium text-on-surface leading-tight">Follower Arm</h3>
+<span class="font-label-sm text-label-sm text-outline">Cánh tay thao tác (Slave)</span>
+</div>
+</div>
+<!-- Status Indicator -->
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant" id="dot-follower"></span>
+<span id="text-follower">Chưa kết nối</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md pt-space-xs">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-outline">Cổng truyền thông (Port)</label>
+<div class="relative">
+<select class="w-full h-8 pl-space-sm pr-7 rounded bg-surface-container-highest text-on-surface font-label-md text-label-md appearance-none focus:outline-none focus:bg-surface-bright cursor-pointer">
+<option value="/dev/ttyACM1">/dev/ttyACM1 (Follower)</option>
+<option value="/dev/ttyUSB1">/dev/ttyUSB1</option>
+<option value="/dev/ttyACM0">/dev/ttyACM0</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-[14px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-outline">Tốc độ Baud (Baudrate)</label>
+<div class="relative">
+<select class="w-full h-8 pl-space-sm pr-7 rounded bg-surface-container-highest text-on-surface font-label-md text-label-md appearance-none focus:outline-none focus:bg-surface-bright cursor-pointer">
+<option value="1000000">1,000,000 bps (Standard)</option>
+<option value="500000">500,000 bps</option>
+<option value="115200">115,200 bps</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-2 text-[14px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline">
+<span>DYNAMIXEL XL430</span>
+<span>·</span>
+<span>Current Loop 500Hz</span>
+</div>
+<button class="h-8 px-space-lg rounded bg-primary hover:bg-primary-container active:bg-inverse-primary text-on-primary font-label-md text-label-md transition-colors" onclick="toggleConnect(this, 'follower')" type="button">
+            Kết nối
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Camera Feeds Section -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">02</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-medium">Hệ thống Camera quan sát (Visual Feeds)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline">OpenCV / V4L2 backend</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Camera Card 1: Head (Toàn cảnh) -->
+<div class="flex flex-col rounded-xl bg-surface-container-low overflow-hidden transition-colors hover:bg-surface-container">
+<!-- Header bar -->
+<div class="flex items-center justify-between px-space-md py-space-sm bg-surface-container">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-medium text-on-surface">Head</span>
+<span class="text-outline text-body-sm">·</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Toàn cảnh</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-outline">Primary POV</span>
+</div>
+<!-- Video aspect feed window -->
+<div class="relative w-full aspect-video bg-surface-container-lowest flex flex-col items-center justify-center group">
+<div class="flex flex-col items-center gap-space-xs text-outline group-hover:text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[28px] opacity-60">videocam_off</span>
+<span class="font-label-sm text-label-sm font-mono">Chưa có tín hiệu</span>
+</div>
+<!-- Subtle live feed overlay placeholder container -->
+<div class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-surface-dim/80 backdrop-blur font-label-sm text-[10px] text-outline font-mono">
+            30 FPS · 640x480
+          </div>
+</div>
+<!-- Selection controls -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<label class="font-label-sm text-label-sm text-outline shrink-0">Device index</label>
+<div class="relative flex-1">
+<select class="w-full h-7 pl-space-sm pr-6 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm appearance-none focus:outline-none cursor-pointer">
+<option value="/dev/video0">/dev/video0 (USB Cam)</option>
+<option value="/dev/video2">/dev/video2</option>
+<option value="/dev/video4">/dev/video4</option>
+</select>
+<span class="material-symbols-outlined absolute right-1.5 top-1.5 text-[12px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm pt-1">
+<span>Encoding: YUYV</span>
+<button class="text-secondary hover:text-primary transition-colors font-medium" type="button">Bật luồng test</button>
+</div>
+</div>
+</div>
+<!-- Camera Card 2: Wrist (Cổ tay gắp) -->
+<div class="flex flex-col rounded-xl bg-surface-container-low overflow-hidden transition-colors hover:bg-surface-container">
+<!-- Header bar -->
+<div class="flex items-center justify-between px-space-md py-space-sm bg-surface-container">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-medium text-on-surface">Wrist</span>
+<span class="text-outline text-body-sm">·</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cổ tay gắp</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-outline">Gripper POV</span>
+</div>
+<!-- Video aspect feed window -->
+<div class="relative w-full aspect-video bg-surface-container-lowest flex flex-col items-center justify-center group">
+<div class="flex flex-col items-center gap-space-xs text-outline group-hover:text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[28px] opacity-60">videocam_off</span>
+<span class="font-label-sm text-label-sm font-mono">Chưa có tín hiệu</span>
+</div>
+<div class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-surface-dim/80 backdrop-blur font-label-sm text-[10px] text-outline font-mono">
+            30 FPS · 640x480
+          </div>
+</div>
+<!-- Selection controls -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<label class="font-label-sm text-label-sm text-outline shrink-0">Device index</label>
+<div class="relative flex-1">
+<select class="w-full h-7 pl-space-sm pr-6 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm appearance-none focus:outline-none cursor-pointer">
+<option value="/dev/video2">/dev/video2 (Micro Cam)</option>
+<option value="/dev/video0">/dev/video0</option>
+<option value="/dev/video4">/dev/video4</option>
+</select>
+<span class="material-symbols-outlined absolute right-1.5 top-1.5 text-[12px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm pt-1">
+<span>Encoding: MJPG</span>
+<button class="text-secondary hover:text-primary transition-colors font-medium" type="button">Bật luồng test</button>
+</div>
+</div>
+</div>
+<!-- Camera Card 3: Side (Góc nghiêng bổ trợ) -->
+<div class="flex flex-col rounded-xl bg-surface-container-low overflow-hidden transition-colors hover:bg-surface-container">
+<!-- Header bar -->
+<div class="flex items-center justify-between px-space-md py-space-sm bg-surface-container">
+<div class="flex items-center gap-1.5">
+<span class="font-label-md text-label-md font-medium text-on-surface">Side</span>
+<span class="text-outline text-body-sm">·</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Góc nghiêng</span>
+</div>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-outline">Auxiliary POV</span>
+</div>
+<!-- Video aspect feed window -->
+<div class="relative w-full aspect-video bg-surface-container-lowest flex flex-col items-center justify-center group">
+<div class="flex flex-col items-center gap-space-xs text-outline group-hover:text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[28px] opacity-60">videocam_off</span>
+<span class="font-label-sm text-label-sm font-mono">Chưa có tín hiệu</span>
+</div>
+<div class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded bg-surface-dim/80 backdrop-blur font-label-sm text-[10px] text-outline font-mono">
+            30 FPS · 640x480
+          </div>
+</div>
+<!-- Selection controls -->
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<label class="font-label-sm text-label-sm text-outline shrink-0">Device index</label>
+<div class="relative flex-1">
+<select class="w-full h-7 pl-space-sm pr-6 rounded bg-surface-container-highest text-on-surface font-label-sm text-label-sm appearance-none focus:outline-none cursor-pointer">
+<option value="/dev/video4">/dev/video4 (Wide Angle)</option>
+<option value="/dev/video0">/dev/video0</option>
+<option value="/dev/video2">/dev/video2</option>
+</select>
+<span class="material-symbols-outlined absolute right-1.5 top-1.5 text-[12px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-outline font-label-sm text-label-sm pt-1">
+<span>Encoding: YUYV</span>
+<button class="text-secondary hover:text-primary transition-colors font-medium" type="button">Bật luồng test</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Telemetry Calibration & Joint Summary Ribbon -->
+<div class="rounded-xl bg-surface-container-low p-space-md flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">Hiệu chuẩn góc xoay (Joint Zero-offset Calibration)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cân chỉnh lại vị trí homing trước khi ghi hình tập dữ liệu ACT/Diffusion Policy.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm self-end md:self-auto">
+<button class="h-8 px-space-md rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors" type="button">
+        Tải cấu hình calibration.json
+      </button>
+<button class="h-8 px-space-md rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors" type="button">
+        Bắt đầu cân chuẩn
+      </button>
+</div>
+</div>
+<!-- Footer Actions and System Helpers -->
+<div class="pt-space-sm pb-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md text-outline font-body-sm text-body-sm">
+<div class="flex items-center gap-space-md">
+<button class="h-8 px-space-md rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 transition-colors" id="btn-selftest" type="button">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+<span>Chạy Self-Test toàn bộ</span>
+</button>
+<span class="hidden sm:inline text-outline-variant">|</span>
+<a class="inline-flex items-center gap-1 hover:text-on-surface text-outline transition-colors font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined text-[14px]">terminal</span>
+<span>Hướng dẫn cấu hình Udev Rule (Linux permission)</span>
+</a>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline font-mono">
+<span>Bus speed: USB 3.2 Gen 1</span>
+<span>·</span>
+<span>Latency: ~1.2ms</span>
+</div>
+</div>
+</div>
+<script>
+  // Simple clean mock interaction for connect toggling
+  function toggleConnect(btn, type) {
+    const dot = document.getElementById('dot-' + type);
+    const text = document.getElementById('text-' + type);
+    
+    if (text.textContent === 'Chưa kết nối') {
+      text.textContent = 'Đã kết nối';
+      dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+      btn.textContent = 'Ngắt kết nối';
+      btn.className = 'h-8 px-space-lg rounded bg-surface-container-highest hover:bg-surface-bright text-on-surface font-label-md text-label-md transition-colors';
+    } else {
+      text.textContent = 'Chưa kết nối';
+      dot.className = 'w-1.5 h-1.5 rounded-full bg-outline-variant';
+      btn.textContent = 'Kết nối';
+      btn.className = 'h-8 px-space-lg rounded bg-primary hover:bg-primary-container active:bg-inverse-primary text-on-primary font-label-md text-label-md transition-colors';
+    }
+  }
+
+  // Rescan animation micro-interaction
+  document.getElementById('btn-rescan').addEventListener('click', function() {
+    const icon = document.getElementById('scan-icon');
+    icon.classList.add('rotate-180');
+    setTimeout(() => {
+      icon.classList.remove('rotate-180');
+    }, 500);
+  });
+</script></main></div></body></html>

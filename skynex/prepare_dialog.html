@@ -1,0 +1,40 @@
+<style>
+#prepare-dialog{width:min(940px,calc(100% - 32px));max-height:min(90vh,850px);padding:0;border:1px solid #2d3449;border-radius:14px;background:#0b1326;color:#dae2fd;box-shadow:0 24px 80px #0009;overflow:hidden}
+#prepare-dialog::backdrop{background:rgba(3,8,19,.78)}
+.prepare-layout{display:flex;flex-direction:column;max-height:min(90vh,850px)}
+.prepare-header,.prepare-footer{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0}
+.prepare-header{border-bottom:1px solid #2d3449}.prepare-footer{border-top:1px solid #2d3449;background:#0b1326}
+.prepare-scroll{padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:20px}
+.prepare-policy{padding:16px;background:#131b2e;border:1px solid #222a3d;border-radius:10px}
+.prepare-policy-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,150px);gap:14px;margin-top:14px}
+.prepare-field{display:flex;flex-direction:column;gap:6px;min-width:0;color:#d8c3ad;font-size:12px}
+.prepare-field input,.prepare-field select,.prepare-field textarea{width:100%;border:1px solid #2d3449;border-radius:8px;background:#060e20;color:#dae2fd;padding:10px 12px;font-family:Geist,sans-serif;font-size:15px;line-height:1.5;outline:none}
+.prepare-field input:focus,.prepare-field select:focus,.prepare-field textarea:focus{border-color:#ffc174}
+.prepare-field #modal-prompt{font-size:16px}
+.prepare-prompt{margin-top:14px}
+.prepare-warning{border:1px solid #c95a58;background:rgba(105,0,5,.18);border-radius:10px;padding:14px 16px}
+.prepare-warning-title{color:#ffb4ab;font-size:14px;font-weight:600}
+.prepare-warning-list{color:#ffd4ce;font-size:12px;line-height:1.6;margin:8px 0 0;padding-left:18px}
+.prepare-modal-btn{border:0;border-radius:8px;padding:8px 14px;background:#222a3d;color:#dae2fd;font-size:12px;cursor:pointer}
+.prepare-run{background:#ffc174;color:#472a00}.prepare-run:disabled{opacity:.6;cursor:wait}
+.prepare-close{border:0;background:transparent;color:#d8c3ad;cursor:pointer}
+#prepare-dialog #camera-section{gap:10px}
+#prepare-dialog .aspect-video{max-height:135px}
+#prepare-dialog #cameras-message{font-size:10px}
+@media(max-width:600px){.prepare-policy-grid{grid-template-columns:1fr}.prepare-scroll{padding:14px}}
+</style>
+<dialog id="prepare-dialog" aria-labelledby="prepare-dialog-title">
+<div class="prepare-layout"><span hidden class="border-emerald-500/60 bg-emerald-500/10 text-emerald-400"></span>
+ <header class="prepare-header"><div><div class="text-label-sm text-outline">THƯ VIỆN MODEL / CHUẨN BỊ</div><h2 id="prepare-dialog-title" class="text-headline-sm font-semibold mt-1">Chuẩn bị chạy</h2><p id="modal-model-name" class="text-body-sm text-on-surface-variant mt-1"></p></div><button id="prepare-close" class="prepare-close" type="button" aria-label="Đóng"><span class="material-symbols-outlined">close</span></button></header>
+ <div class="prepare-scroll">
+  <section class="prepare-policy inference-config"><h3 class="text-body-lg font-medium">Cấu hình policy</h3>
+   <div class="prepare-policy-grid"><label class="prepare-field" for="modal-checkpoint">Checkpoint<select id="modal-checkpoint"><option>Đang tải…</option></select></label><label class="prepare-field" for="modal-duration">Thời gian chạy (giây)<input id="modal-duration" type="number" min="1" step="1" value="60"></label></div>
+   <label class="prepare-field prepare-prompt" for="modal-prompt">Prompt<input id="modal-prompt" type="text" placeholder="Nhập hướng dẫn cho policy"></label><p id="modal-prompt-hint" class="text-label-sm text-outline mt-2"></p>
+  </section>
+  <!--CAMERAS-->
+  <p class="robot-helper inference-help">Đặt Follower ở tư thế thu gọn trước khi chạy. Khi hết giờ, tay sẽ từ từ trở về tư thế này. Kiểm tra camera và giữ vùng chuyển động thông thoáng.</p>
+  <section id="modal-run-error" class="prepare-warning" aria-labelledby="modal-error-title" hidden><h3 id="modal-error-title" class="prepare-warning-title">Phiên model gặp lỗi</h3><ul id="modal-warnings" class="prepare-warning-list" aria-live="polite"></ul></section>
+ </div>
+ <footer class="prepare-footer"><span id="modal-run-status" role="status" class="text-label-sm text-outline"></span><div class="flex gap-space-sm"><button id="prepare-cancel" type="button" class="prepare-modal-btn">Đóng</button><button id="modal-export" type="button" class="inference-back-button" hidden>Lưu CSV</button><button id="modal-back" type="button" class="inference-back-button" hidden>Quay lại cấu hình</button><button id="modal-stop" type="button" class="prepare-modal-btn inference-stop-button" hidden>Dừng model</button><button id="modal-run" type="button" class="prepare-modal-btn prepare-run inference-run-button">Chạy model</button></div></footer>
+</div>
+</dialog>

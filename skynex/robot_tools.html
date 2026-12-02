@@ -1,0 +1,45 @@
+<style>
+.robot-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#remote-control-dialog [hidden]{display:none!important}
+.remote-role{position:relative;min-height:150px;cursor:pointer;transition:border-color .18s,background .18s}.remote-role:hover{border-color:#53637d;background:#18253a}.remote-role[data-selected="true"]{border-color:#58a98a;background:#13332d}.remote-role[data-selected="true"]::after{content:'✓';position:absolute;top:12px;right:12px;color:#86efac;font-size:17px}.remote-role .cal-detect-button{margin-top:12px}.remote-role[data-selected="true"] .cal-detect-button{background:#39836b;border-color:#39836b;color:#ecfff5}
+#remote-control-dialog,#remote-control-dialog button{font-family:Geist,"Segoe UI",Arial,sans-serif!important}
+#remote-control-dialog .remote-role{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:170px;text-align:left;padding:18px;color:#dae2fd}
+#remote-control-dialog .remote-role strong{padding-right:20px;font-size:14px!important;line-height:1.4}
+#remote-control-dialog .remote-role .robot-helper{margin:0!important;color:#aebbd0;font-size:12px;line-height:1.55}
+#remote-control-dialog .remote-role .cal-detect-button{display:inline-block;margin-top:auto;font-size:12px;line-height:1.35}
+#remote-control-dialog #remote-next-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#remote-control-dialog #remote-next-steps>.robot-box{display:grid;grid-template-rows:auto 1fr auto auto;gap:10px;min-width:0}
+#remote-control-dialog #remote-next-steps .robot-helper{margin:0;overflow-wrap:anywhere;line-height:1.5}
+#remote-control-dialog #remote-next-steps button{justify-self:start;align-self:end;font-size:12px}
+#remote-control-dialog .remote-found-device{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:10px 12px;margin-top:6px;border:1px solid #354159;border-radius:8px;background:#101b30;color:#dce8fa;overflow-wrap:anywhere;cursor:pointer}
+#remote-control-dialog .remote-found-device span{font-size:11px;color:#aebbd0}#remote-control-dialog .remote-found-device:hover,#remote-control-dialog .remote-found-device[aria-pressed="true"]{border-color:#58a98a;background:#15302d}#remote-control-dialog .remote-found-device:focus-visible{outline:2px solid #ffc174;outline-offset:2px}
+@media(max-width:600px){#remote-control-dialog #remote-next-steps{grid-template-columns:minmax(0,1fr)}}
+.robot-tool{background:#131b2e;border:1px solid #222a3d;border-radius:12px;padding:16px;text-align:left;color:#dae2fd;cursor:pointer;display:flex;align-items:center;gap:12px}
+.robot-tool:hover{background:#171f33;border-color:#534434}.robot-tool-icon{width:40px;height:40px;border-radius:9px;background:#222a3d;color:#ffc174;display:grid;place-items:center;flex-shrink:0}.robot-tool-title{font-size:15px;font-weight:600}.robot-tool-sub{font-size:12px;color:#d8c3ad;margin-top:3px}
+.robot-dialog{width:min(720px,calc(100% - 32px));max-height:90vh;padding:0;border:1px solid #2d3449;border-radius:14px;background:#0b1326;color:#dae2fd;box-shadow:0 24px 80px #0009;overflow:auto}.robot-dialog::backdrop{background:rgba(3,8,19,.78)}
+.robot-header{padding:18px 20px;border-bottom:1px solid #2d3449;display:flex;align-items:center;justify-content:space-between}.robot-header h2{font-size:18px;font-weight:600}.robot-close{border:0;background:transparent;color:#d8c3ad;cursor:pointer}
+.robot-content{padding:20px;display:flex;flex-direction:column;gap:16px}.robot-box{background:#131b2e;border:1px solid #222a3d;border-radius:10px;padding:16px}.robot-box h3{font-size:14px;font-weight:600}
+.robot-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.robot-field{display:flex;flex-direction:column;gap:6px;color:#d8c3ad;font-size:12px}.robot-field select,.robot-field input{background:#060e20;border:1px solid #2d3449;border-radius:8px;color:#dae2fd;padding:10px;font-size:14px;width:100%}
+.robot-status{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#d8c3ad;font-size:12px;padding:9px 0}.robot-status+.robot-status{border-top:1px solid #222a3d}.robot-status-value{color:#a08e7a;overflow-wrap:anywhere;text-align:right}.robot-status-value.found{color:#6ee7b7}
+.robot-disabled{border:0;border-radius:8px;padding:10px 16px;background:#2d3449;color:#a08e7a;cursor:not-allowed}.robot-helper{font-size:12px;color:#a08e7a;line-height:1.5}
+.robot-viewport{height:300px;background:#060e20;border-radius:10px;overflow:hidden;position:relative}.robot-viewport canvas{display:block;width:100%;height:100%}.robot-3d-message{position:absolute;left:12px;bottom:10px;color:#d8c3ad;font-size:11px;background:#0b1326cc;padding:4px 7px;border-radius:5px}
+.cal-detect{margin-top:16px;border:1px solid #2d3449;border-radius:9px;background:#0b1326;padding:14px}
+.cal-detect-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#dae2fd}.cal-detect-head span{color:#a08e7a;font-family:monospace;overflow-wrap:anywhere;text-align:right}
+.cal-detect-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.cal-detect-button,.cal-choice{border:1px solid #394258;background:#222a3d;color:#dae2fd;border-radius:7px;padding:8px 10px;font-size:11px;cursor:pointer}.cal-detect-button.primary{background:#ffc174;color:#472a00;border-color:#ffc174}.cal-detect-button:disabled{opacity:.45;cursor:not-allowed}.cal-choice{display:block;width:100%;text-align:left;margin-top:6px;font-family:monospace}
+ .port-value{flex:1;min-width:0;overflow-wrap:anywhere;color:#d8c3ad;font-family:monospace;font-size:11px}
+.port-value[data-state="success"]{color:#6ee7b7}
+.port-feedback{display:flex;align-items:flex-start;gap:8px;margin-top:10px;padding:9px 10px;border:1px solid #394258;border-radius:8px;background:#101a2c;color:#d8c3ad;font-size:12px;line-height:1.5}
+.port-feedback[hidden]{display:none}.port-feedback-icon{font-size:17px;flex-shrink:0}
+.port-feedback[data-state="searching"]{border-color:#705727;color:#ffcf89;background:rgba(245,158,11,.07)}
+.port-feedback[data-state="searching"] .port-feedback-icon{animation:port-spin 1s linear infinite}
+.port-feedback[data-state="success"]{border-color:#247557;color:#86efac;background:rgba(16,185,129,.10)}
+.port-feedback[data-state="error"]{border-color:#9e4543;color:#ffb4ab;background:rgba(147,0,10,.12)}
+@keyframes port-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.port-feedback[data-state="searching"] .port-feedback-icon{animation:none}}
+@media(max-width:900px){.robot-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.robot-tools,.robot-grid{grid-template-columns:1fr}.robot-viewport{height:240px}}
+</style>
+<section class="robot-tools">
+ <button class="robot-tool" id="open-calibration" type="button"><span class="robot-tool-icon"><span class="material-symbols-outlined">tune</span></span><span><span class="robot-tool-title">Calibration</span><span class="robot-tool-sub" style="display:block">Hiệu chuẩn Leader / Follower</span></span><span class="material-symbols-outlined" style="margin-left:auto;color:#a08e7a">arrow_forward</span></button>
+ <button class="robot-tool" id="open-teleoperation" type="button"><span class="robot-tool-icon" style="color:#7bd0ff"><span class="material-symbols-outlined">precision_manufacturing</span></span><span><span class="robot-tool-title">Teleoperation</span><span class="robot-tool-sub" style="display:block">Điều khiển và xem robot 3D</span></span><span class="material-symbols-outlined" style="margin-left:auto;color:#a08e7a">arrow_forward</span></button>
+ <button class="robot-tool" id="open-remote-control" type="button"><span class="robot-tool-icon" style="color:#a3e8c2"><span class="material-symbols-outlined">lan</span></span><span><span class="robot-tool-title">Remote Control</span><span class="robot-tool-sub" style="display:block">Kết nối Leader và Follower qua mạng</span></span><span class="material-symbols-outlined" style="margin-left:auto;color:#a08e7a">arrow_forward</span></button>
+</section>
+

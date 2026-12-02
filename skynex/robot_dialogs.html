@@ -1,0 +1,102 @@
+<dialog class="robot-dialog" id="calibration-dialog" aria-labelledby="calibration-title">
+ <div class="robot-header"><div><span class="text-label-sm text-outline">SO-101 / THIẾT LẬP</span><h2 id="calibration-title">Calibration</h2></div><button class="robot-close" data-close="calibration-dialog" aria-label="Đóng" type="button"><span class="material-symbols-outlined">close</span></button></div>
+ <div class="robot-content">
+
+<style>
+.profile-card{position:relative;z-index:2;border:1px solid #3b3d42;background:linear-gradient(125deg,#1c2636,#141c2d);border-radius:12px;padding:16px}
+.profile-card-heading{display:flex;align-items:flex-start;gap:12px}.profile-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#3a3027;color:#ffc174;flex-shrink:0}.profile-heading{font-size:14px;font-weight:600;color:#dae2fd}.profile-caption{font-size:12px;color:#aab4c8;margin-top:3px}
+.profile-bar{display:flex;align-items:center;gap:12px;margin-top:14px}.profile-wrap{position:relative;flex:1;min-width:0}
+.profile-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:1px solid #4b4950;background:#0b1326;color:#dae2fd;border-radius:9px;padding:11px 12px;font-size:13px;text-align:left;cursor:pointer}
+.profile-trigger:hover,.profile-trigger[aria-expanded="true"]{border-color:#ffc174}.profile-state{font-size:11px;color:#d8c3ad;max-width:110px}
+.profile-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:10;padding:12px;background:#0b1326;border:1px solid #39465e;border-radius:9px;box-shadow:0 12px 28px rgba(0,0,0,.45)}.profile-menu[hidden]{display:none}
+.profile-search{width:100%;padding:10px;border:1px solid #394258;border-radius:7px;background:#131b2e;color:#dae2fd;font-size:13px}
+.profile-list{max-height:130px;overflow:auto;margin:6px 0}.profile-label{padding:6px 2px;color:#a6b6cb;font-size:11px}
+.profile-option{display:block;width:100%;border:0;border-radius:6px;background:transparent;text-align:left;color:#dae2fd;padding:9px 8px;font-size:13px;cursor:pointer;overflow-wrap:anywhere}.profile-option:hover{background:#222a3d}
+.profile-row{display:flex;align-items:center;gap:4px}.profile-row .profile-option{flex:1;min-width:0}.profile-delete{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;border:0;border-radius:6px;background:transparent;color:#b9c3d7;cursor:pointer;font:20px/1 Arial,sans-serif}.profile-delete:hover{background:#51303a;color:#ffb4ab}.profile-delete:disabled{opacity:.45;cursor:not-allowed}
+.profile-create{width:100%;border:1px solid #74562e;border-radius:7px;background:#30291f;color:#ffc174;padding:9px 10px;font-size:12px;font-weight:600;cursor:pointer;text-align:center}.profile-create:hover{background:#423323}.profile-create:disabled{opacity:.45;cursor:not-allowed}
+.profile-message{font-size:11px;color:#a08e7a;margin-top:9px}
+</style>
+<section class="profile-card" aria-label="Cấu hình robot">
+ <div class="profile-card-heading"><div><h3 class="profile-heading">Hồ sơ robot <span style="color:#ffb4ab">*</span></h3><p class="profile-caption">Một hồ sơ dùng chung cho Leader và Follower.</p></div></div>
+ <div class="profile-bar"><div class="profile-wrap" id="profile-wrap">
+  <button type="button" id="profile-trigger" class="profile-trigger" aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu"><span id="profile-selected">Chọn hoặc tạo hồ sơ</span><span class="material-symbols-outlined text-[18px]">expand_more</span></button>
+  <div id="profile-menu" class="profile-menu" hidden><input id="profile-search" class="profile-search" type="text" maxlength="80" autocomplete="off" placeholder="Nhập tên hoặc tìm hồ sơ..." aria-label="Tìm hoặc nhập tên hồ sơ"><div class="profile-label">Hồ sơ đã lưu</div><div id="profile-list" class="profile-list"></div><button type="button" id="profile-create" class="profile-create">Tạo hồ sơ</button></div>
+ </div><span id="profile-state" class="profile-state">Chưa chọn</span></div>
+ <p id="profile-message" class="profile-message" role="status">Chọn hoặc tạo hồ sơ trước khi hiệu chuẩn.</p>
+</section>
+  <div class="robot-box"><h3>Thiết lập hiệu chuẩn</h3>
+   <div class="robot-grid" style="margin-top:14px;align-items:start">
+    <label class="robot-field">Thiết bị<select id="cal-role"><option value="follower">Follower · Tay robot</option><option value="leader">Leader · Tay điều khiển</option></select></label>
+    <div class="robot-field"><span>Cổng kết nối</span><div style="display:flex;align-items:center;gap:8px;min-width:0"><span id="cal-port-status" class="port-value" data-state="idle">Chưa xác định</span><button type="button" id="cal-find-port" class="cal-detect-button primary">Tìm cổng</button><button type="button" id="cal-cancel-find" class="cal-detect-button" hidden>Hủy tìm</button></div></div>
+   </div>
+   <p id="cal-detect-guide" class="robot-helper" style="margin-top:10px">Cắm USB của tay robot đã chọn, sau đó nhấn “Tìm cổng”.</p><div id="usb-port-box" style="margin-top:10px;padding:10px;border:1px solid #394258;border-radius:8px;background:#0b1326" hidden><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="robot-helper">Kiểm tra cổng trên Windows</span><button type="button" id="usb-port-attach" class="cal-detect-button">Kiểm tra cổng</button></div><p id="usb-port-message" class="robot-helper" role="status" style="margin-top:6px"></p><div id="usb-port-admin" hidden style="margin-top:8px"><span class="robot-helper">Thông tin thiết bị:</span><code id="usb-port-command" style="display:block;overflow-wrap:anywhere;color:#ffc174;margin-top:4px"></code><button type="button" id="usb-port-copy" class="cal-detect-button" style="margin-top:6px">Sao chép lệnh</button></div></div><div id="cal-detect-feedback" class="port-feedback" data-state="idle" role="status" aria-live="polite" hidden><span id="cal-detect-icon" class="material-symbols-outlined port-feedback-icon" aria-hidden="true"></span><span id="cal-detect-message"></span></div>
+  </div>
+  <style>
+  .cal-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  .cal-step{border:1px solid #2d3449;border-radius:8px;padding:10px;color:#a08e7a;font-size:11px;line-height:1.4}
+  .cal-step strong{display:block;color:#d8c3ad;font-size:12px;margin-bottom:4px}.cal-step.active{border-color:#ffc174;background:rgba(245,158,11,.08);color:#dae2fd}.cal-step.active strong{color:#ffc174}
+  .cal-pose{display:flex;align-items:center;gap:14px;border:1px solid #74562e;background:rgba(245,158,11,.06);padding:10px;border-radius:8px;margin-top:12px}.cal-pose[hidden]{display:none}.cal-pose svg{width:160px;max-width:40%;height:auto;flex-shrink:0}.cal-pose p{font-size:12px;color:#d8c3ad;line-height:1.5}
+
+  .joint-list{display:grid;gap:8px;margin-top:14px}.joint-row{padding:11px 12px;border:1px solid #2d3449;border-radius:9px;background:#0b1326;color:#d8c3ad}.joint-row[data-ready="true"]{border-color:#28a775;background:rgba(16,185,129,.14);box-shadow:inset 0 0 0 1px rgba(52,211,153,.12)}.joint-row[data-error="true"]{border-color:#e87979;background:rgba(147,0,10,.18)}
+  .joint-title,.joint-meta{display:flex;justify-content:space-between;align-items:center;gap:8px}.joint-title{font-size:12px;font-weight:600}.joint-status{font-size:10px;color:#a08e7a;font-weight:400}.joint-row[data-ready="true"] .joint-status{color:#6ee7b7}.joint-row[data-error="true"] .joint-status{color:#ffb4ab}
+  .joint-track{height:12px;position:relative;margin:12px 3px 9px;border-radius:9px;background:#293349;overflow:visible}.joint-range{position:absolute;top:0;height:100%;left:50%;width:0;background:#91a2ba;border-radius:9px}.joint-center{position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#d8c3ad;transform:translateX(-50%)}.joint-marker{position:absolute;left:50%;top:50%;width:13px;height:13px;border-radius:50%;background:#ffc174;border:2px solid #0b1326;transform:translate(-50%,-50%);box-shadow:0 0 0 1px #ffc174}
+  .joint-meta{font:10px/1.4 monospace;color:#a6b6cb}.joint-value{font-family:monospace;color:#dae2fd}.joint-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}.cal-save{border:1px solid #41516a;border-radius:9px;padding:13px 20px;font-size:14px;font-weight:700;background:#263246;color:#8190a5;cursor:not-allowed}.cal-save:not(:disabled){background:#10b981;border-color:#34d399;color:#052e22;cursor:pointer;box-shadow:0 0 0 3px rgba(16,185,129,.17)}.cal-save:not(:disabled):hover{background:#34d399}.cal-save:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .joint-marker{transition:left 90ms linear}.joint-range{transition:left 90ms linear,width 90ms linear}
+  #calibration-dialog.cal-focus{width:min(960px,calc(100% - 24px));max-height:calc(100dvh - 16px)}
+  #calibration-dialog.cal-focus .robot-header{padding:10px 16px}
+  #calibration-dialog.cal-focus .robot-content{padding:10px;gap:0}
+  #calibration-dialog.cal-focus .robot-content> :not(#cal-joints-panel){display:none}
+  #calibration-dialog.cal-focus #cal-joints-panel{padding:12px}
+  #calibration-dialog.cal-focus .cal-steps{margin-top:7px;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #calibration-dialog.cal-focus .cal-step{padding:5px 8px;font-size:10px}
+  #calibration-dialog.cal-focus .cal-step strong{font-size:11px;margin-bottom:1px}
+  #calibration-dialog.cal-focus #cal-session-message{margin-top:7px!important}
+  #calibration-dialog.cal-focus .joint-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+  #calibration-dialog.cal-focus .joint-row{padding:5px 8px}
+  #calibration-dialog.cal-focus .joint-track{margin:6px 3px 5px;height:6px}
+  #calibration-dialog.cal-focus .joint-marker{width:10px;height:10px}
+  #calibration-dialog.cal-focus .joint-meta{gap:5px;flex-wrap:wrap}
+  #calibration-dialog.cal-focus .joint-actions{position:sticky;bottom:0;z-index:2;margin-top:8px;padding:8px 0 4px;background:#131b2e}
+  #calibration-dialog.cal-focus #cal-save-hint{margin-top:7px!important}
+  @media(prefers-reduced-motion:reduce){.joint-marker,.joint-range{transition:none}}
+  @media(max-height:650px){#calibration-dialog.cal-focus .cal-step{padding:3px 6px}#calibration-dialog.cal-focus .joint-row{padding:4px 7px}#calibration-dialog.cal-focus .joint-track{margin:5px 3px 3px}#calibration-dialog.cal-focus .cal-save{padding:9px 16px}}
+  @media(max-width:560px){.cal-steps{grid-template-columns:1fr}.joint-actions{align-items:stretch;flex-direction:column-reverse}.cal-save{width:100%}}
+  @media(max-width:360px){#calibration-dialog.cal-focus .joint-list{grid-template-columns:1fr}}
+  </style>
+  <section class="robot-box" id="cal-joints-panel" aria-labelledby="cal-joints-title" hidden>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h3 id="cal-joints-title">Hiệu chuẩn các khớp</h3><span id="cal-session-role" class="text-label-sm text-outline"></span></div><span id="cal-session-state" class="text-label-sm text-outline">Chưa bắt đầu</span></div>
+   <div class="cal-steps"><div class="cal-step" data-phase="middle"><strong>01 · Mốc giữa</strong>Vị trí hiện tại được lấy khi bắt đầu.</div><div class="cal-step" data-phase="range"><strong>02 · Phạm vi</strong>Di chuyển các khớp bằng tay theo hướng dẫn.</div><div class="cal-step" data-phase="complete"><strong>03 · Lưu</strong>Kiểm tra và lưu calibration.</div></div>
+
+   <p id="cal-session-message" class="robot-helper" role="status" style="margin-top:12px">Đang chờ kết nối robot.</p>
+   <div class="joint-list" id="cal-joint-list"></div>
+   <p id="cal-save-hint" class="robot-helper" style="margin-top:12px">Di chuyển cả 6 khớp để ghi chuyển động tối thiểu trước khi lưu.</p>
+   <div class="joint-actions"><button type="button" class="cal-detect-button" id="cal-back" hidden>Quay lại thiết lập</button><button type="button" class="cal-detect-button" id="cal-stop" disabled>Dừng calibration</button><button type="button" class="cal-save" id="cal-finish" disabled>Lưu hiệu chuẩn</button></div>
+   <p class="robot-helper" style="margin-top:10px">Thanh hiển thị chuyển động, trục giữa là số đọc đầu tiên và vạch cam là vị trí hiện tại. Khung xanh cho biết khớp đã ghi chuyển động tối thiểu, không xác nhận hiệu chuẩn đúng. Di chuyển trong giới hạn cơ khí, đỡ tay robot vì torque có thể tắt; không ép khớp để đạt mốc tham khảo.</p>
+  </section>
+  <div class="robot-box"><h3>File calibration SO-101</h3><div class="robot-status"><span>Leader</span><span><span class="robot-status-value" id="cal-leader-status">Đang kiểm tra…</span> <button type="button" class="cal-detect-button" id="cal-verify-leader">Kiểm tra motor</button></span></div><div class="robot-status"><span>Follower</span><span><span class="robot-status-value" id="cal-follower-status">Đang kiểm tra…</span> <button type="button" class="cal-detect-button" id="cal-verify-follower">Kiểm tra motor</button></span></div><p class="robot-helper" id="cal-verify-message">Tên file thuộc hồ sơ đang chọn. Kiểm tra motor để đối chiếu dữ liệu; kết quả chỉ phản ánh thời điểm kiểm tra.</p></div>
+  <p class="robot-helper">Trước khi bắt đầu, đưa các khớp về giữa hành trình; LeRobot sẽ lấy vị trí hiện tại làm mốc.</p>
+  <details><summary class="robot-helper" style="cursor:pointer;color:#ffc174">Xem tư thế giữa trước khi bắt đầu</summary>   <div id="cal-middle-pose" class="cal-pose"><svg viewBox="0 0 190 115" role="img" aria-label="Minh họa tay robot ở vị trí giữa"><path d="M20 105H72M36 103V81L47 63L79 62L112 62L150 62" fill="none" stroke="#ffc174" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="47" cy="63" r="7" fill="#7bd0ff"/><circle cx="79" cy="62" r="7" fill="#7bd0ff"/><circle cx="112" cy="62" r="7" fill="#7bd0ff"/><circle cx="150" cy="62" r="6" fill="#7bd0ff"/><path d="M155 62L176 53M155 62L176 71" stroke="#ffc174" stroke-width="5" stroke-linecap="round"/></svg><p><strong>Đưa các khớp về giữa hành trình.</strong><br>Đỡ tay robot và để ngàm khoảng giữa. Hình chỉ minh họa; không ép khớp vượt giới hạn cơ khí.</p></div></details>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span id="cal-start-reason" class="robot-helper">Chọn hoặc tạo cấu hình trước khi hiệu chuẩn.</span><div style="display:flex;gap:8px"><button type="button" class="robot-disabled" id="cal-start" disabled>Bắt đầu calibration</button></div></div>
+ </div>
+</dialog>
+<dialog class="robot-dialog" id="remote-control-dialog" aria-labelledby="remote-control-title">
+ <div class="robot-header"><div><span class="text-label-sm text-outline">NETWORK / TELEOPERATION</span><h2 id="remote-control-title">Remote Control</h2></div><button class="robot-close" data-close="remote-control-dialog" aria-label="Đóng" type="button"><span class="material-symbols-outlined">close</span></button></div>
+ <div class="robot-content" id="remote-next-steps" hidden>
+  <div class="robot-box"><h3>Kiểm tra tay robot</h3><p class="robot-helper" id="remote-device-status" role="status">Chọn vai trò và kiểm tra tay robot tương ứng.</p><button type="button" class="cal-detect-button" id="remote-device-check">Kiểm tra tay robot</button></div>
+  <div class="robot-box" id="remote-controller-preview" hidden><h3>Máy A · Controller</h3><p class="robot-helper">Bật tín hiệu để Máy B tìm thấy; không cần cắm robot để thử.</p><button type="button" class="cal-detect-button" id="remote-advertise">Bật tín hiệu</button><p class="robot-helper" id="remote-host-status" role="status">Tín hiệu đang tắt.</p></div>
+  <div class="robot-box" id="remote-host-preview" hidden><h3>Máy B · Tìm Máy A</h3><p class="robot-helper">Tìm Máy A trong cùng mạng LAN; không cần cắm robot để thử.</p><button type="button" class="cal-detect-button" id="remote-scan">Tìm và kết nối</button><p class="robot-helper" id="remote-scan-status" role="status">Chưa tìm máy. Chức năng ghép nối đang phát triển.</p><div id="remote-scan-results" aria-label="Danh sách Máy A" hidden></div><p class="robot-helper" id="remote-selection-status" role="status" hidden></p></div>
+ </div>
+ <div class="robot-content"><div class="robot-box"><h3>Chọn máy trong phiên từ xa</h3><p class="robot-helper" style="margin-top:6px">Lựa chọn được lưu trên máy này. Kết nối mạng sẽ được thêm sau; teleoperation cục bộ hiện tại không thay đổi.</p><div class="robot-grid" style="margin-top:12px"><button class="robot-box remote-role" type="button" data-remote-role="controller"><strong style="font-size:13px">Máy A · Controller</strong><p class="robot-helper" style="margin-top:6px">Cắm Leader vào máy này. Máy A gửi chuyển động và xem camera từ Máy B.</p><span class="cal-detect-button">Chọn Máy A</span></button><button class="robot-box remote-role" type="button" data-remote-role="host"><strong style="font-size:13px">Máy B · Robot host</strong><p class="robot-helper" style="margin-top:6px">Cắm Follower và camera vào máy này. Máy B giữ quyền dừng an toàn.</p><span class="cal-detect-button">Chọn Máy B</span></button></div><p class="robot-helper" id="remote-role-status" role="status" style="margin-top:12px">Chưa chọn máy cho phiên từ xa.</p></div><div class="robot-box"><h3>Kế hoạch kết nối</h3><p class="robot-helper" style="margin-top:6px">Cùng mạng LAN: ghép nối bằng IP nội bộ và mã phiên. Khác mạng: dùng VPN riêng. Không mở cổng điều khiển robot trực tiếp ra Internet.</p></div><div style="display:flex;justify-content:flex-end"><button type="button" class="cal-detect-button primary" data-close="remote-control-dialog">Đã hiểu</button></div></div>
+</dialog>
+<dialog class="robot-dialog" id="cal-replace-dialog" aria-labelledby="cal-replace-title" style="width:min(480px,calc(100% - 32px))">
+ <div class="robot-header"><h2 id="cal-replace-title">Hiệu chuẩn lại?</h2></div>
+ <div class="robot-content"><p class="robot-helper" style="color:#d8c3ad">File calibration của <strong id="cal-replace-name"></strong> đã tồn tại. Bạn có muốn hiệu chuẩn lại và ghi kết quả mới không?</p><p class="robot-helper">Kết quả mới sẽ ghi đè file JSON hiện tại. Đưa robot về vị trí giữa trước khi bắt đầu.</p>
+ <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="cal-detect-button" id="cal-replace-cancel">Hủy</button><button type="button" class="cal-detect-button primary" id="cal-replace-confirm">Hiệu chuẩn lại</button></div></div>
+</dialog>
+<dialog class="robot-dialog" id="teleoperation-dialog" aria-labelledby="teleoperation-title">
+ <div class="robot-header"><div><span class="text-label-sm text-outline">SO-101 / ĐIỀU KHIỂN</span><h2 id="teleoperation-title">Teleoperation</h2></div><button class="robot-close" data-close="teleoperation-dialog" aria-label="Đóng" type="button"><span class="material-symbols-outlined">close</span></button></div>
+ <div class="robot-content"><div class="robot-box"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px"><h3>Robot SO-101 · 3D</h3><span class="text-label-sm text-outline">Follower</span></div><div class="robot-viewport" id="robot-viewport"><span class="robot-3d-message" id="robot-3d-message">Đang tải mô hình…</span></div><p class="robot-helper" style="margin-top:10px">Kéo để xoay góc nhìn, cuộn để thu phóng. Hình 3D là mô phỏng gần đúng, chỉ cập nhật khi teleoperation đang chạy.</p></div>
+  <div class="robot-box"><h3>Trạng thái teleoperation</h3><p class="robot-helper" id="tele-status" role="status">Đang kiểm tra…</p><p class="robot-helper">Cần hiệu chuẩn và kết nối cả Leader lẫn Follower trong Calibration. Khi bắt đầu, Follower sẽ từ từ di chuyển theo tư thế Leader. Giữ khu vực chuyển động thông thoáng và sẵn sàng nhấn Dừng.</p></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="cal-detect-button" id="tele-refresh">Kiểm tra lại</button><button type="button" class="cal-detect-button" id="tele-stop" disabled>Dừng</button><button type="button" class="cal-detect-button primary" id="tele-start" disabled>Bắt đầu teleoperation</button></div>
+ </div>
+</dialog>
